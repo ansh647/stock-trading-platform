@@ -11,7 +11,7 @@ function App() {
   useEffect(() => {
     const checkUser = async () => {
       try {
-        const response = await fetch("https://stock-trading-platform-qa7b.onrender.com/user", {
+        const response = await fetch("https://stock-trading-platform-gq7b.onrender.com/user", {
           method: "GET",
           credentials: "include"
         });

@@ -20,7 +20,7 @@ function Signup() {
     }
 
     try {
-      const response = await fetch("https://stock-trading-platform-qa7b.onrender.com/signup", {
+      const response = await fetch("https://stock-trading-platform-gq7b.onrender.com/signup", {
         method: "POST",
         credentials: "include",
         headers: {

@@ -15,7 +15,7 @@ const BuyActionWindow = ({ uid }) => {
   const {closeBuyWindow} = useContext(GeneralContext);
 
   const handleBuyClick = () => {
-    axios.post("https://stock-trading-platform-qa7b.onrender.com/newOrder", {
+    axios.post("https://stock-trading-platform-gq7b.onrender.com/newOrder", {
       name: uid,
       qty: stockQuantity,
       price: stockPrice,

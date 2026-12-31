@@ -18,7 +18,7 @@ const SellActionWindow = ({ uid }) => {
     setError("");
     try {
       await axios.post(
-        "https://stock-trading-platform-qa7b.onrender.com/newOrder",
+        "https://stock-trading-platform-gq7b.onrender.com/newOrder",
         {
           name: uid,
           qty: stockQuantity,
