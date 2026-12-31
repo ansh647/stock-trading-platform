@@ -5,6 +5,9 @@
   "license": "ISC",
   "author": "ansh",
   "type": "commonjs",
+  "engines": {
+    "node": "v24.19.0"
+  },
   "main": "index.js",
   "scripts": {
     "start": "nodemon index.js"
