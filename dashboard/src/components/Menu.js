@@ -16,7 +16,7 @@ const Menu = () => {
 
   const handleLogout = async () => {
     try {
-      const response = await fetch("http://localhost:3002/logout", {
+      const response = await fetch("http://https://stock-trading-platform-qa7b.onrender.com/logout", {
         method: "POST",
         credentials: "include",
       });

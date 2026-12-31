@@ -10,7 +10,7 @@ const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
   useEffect(()=> {
-    axios.get("http://localhost:3002/allHoldings", {
+    axios.get("http://https://stock-trading-platform-qa7b.onrender.com/allHoldings", {
       withCredentials: true
     }).then((res)=> {
       console.log(res.data);
