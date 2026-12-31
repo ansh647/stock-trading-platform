@@ -6,7 +6,7 @@ const Orders = () => {
   const [allOrders, setAllOrders] = useState([]);
 
   useEffect(() => {
-    axios.get("http://https://stock-trading-platform-qa7b.onrender.com/allOrders",{
+    axios.get("https://stock-trading-platform-qa7b.onrender.com/allOrders",{
       withCredentials: true
     }).then((res) => {
       console.log(res.data);

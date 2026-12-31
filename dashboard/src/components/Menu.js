@@ -16,7 +16,7 @@ const Menu = () => {
 
   const handleLogout = async () => {
     try {
-      const response = await fetch("http://https://stock-trading-platform-qa7b.onrender.com/logout", {
+      const response = await fetch("https://stock-trading-platform-qa7b.onrender.com/logout", {
         method: "POST",
         credentials: "include",
       });
@@ -24,7 +24,7 @@ const Menu = () => {
       const data = await response.json();
 
       if (response.ok && data.success) {
-        window.location.href = "http://localhost:3000/login";
+        window.location.href = "https://stock-trading-frontend-gt68.onrender.com/login";
       } else {
         alert(data.message || "Logout failed");
       }

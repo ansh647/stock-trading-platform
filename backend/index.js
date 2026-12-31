@@ -6,9 +6,9 @@ const bodyParser = require("body-parser");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 
-const { HoldingsModel } = require('./model/HoldingsModel');
-const { PositionsModel } = require('./model/PositionsModel');
-const { OrdersModel } = require('./model/OrdersModel');
+const { HoldingsModel } = require("./model/HoldingsModel");
+const { PositionsModel } = require("./model/PositionsModel");
+const { OrdersModel } = require("./model/OrdersModel");
 
 const authRoute = require("./routes/AuthRoute");
 const { userVerification } = require("./middleware/AuthMiddleware");
@@ -18,13 +18,17 @@ const url = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors({
-  origin: [
-    "http://localhost:3000",
-    "http://localhost:3001"
-  ],
-  credentials: true
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:3001",
+      "https://stock-trading-frontend-gt68.onrender.com",
+      "https://stock-trading-dashboard-6by5.onrender.com",
+    ],
+    credentials: true,
+  }),
+);
 app.use(bodyParser.json());
 app.use(cookieParser());
 
@@ -70,8 +74,6 @@ app.use("/", authRoute);
 //   });
 //   res.send("Done!");
 // });
-
-
 
 // app.get("/addHoldings", async (req, res) => {
 //   let tempHoldings = [
@@ -201,33 +203,35 @@ app.use("/", authRoute);
 //   res.send("Done!");
 // });
 
-app.get('/allHoldings', userVerification, async(req,res)=>{
+app.get("/allHoldings", userVerification, async (req, res) => {
   let allHoldings = await HoldingsModel.find({});
   res.json(allHoldings);
 });
 
-app.get('/allPositions', userVerification,async(req,res)=>{
+app.get("/allPositions", userVerification, async (req, res) => {
   let allPositions = await PositionsModel.find({});
   res.json(allPositions);
 });
 
-app.get('/allOrders', userVerification,async(req,res)=>{
+app.get("/allOrders", userVerification, async (req, res) => {
   let allOrders = await OrdersModel.find({});
   res.json(allOrders);
 });
 
-app.post('/newOrder', userVerification, async(req,res)=> {
-  if(req.body.mode === "BUY") {
+app.post("/newOrder", userVerification, async (req, res) => {
+  if (req.body.mode === "BUY") {
     let holding = await HoldingsModel.findOne({
-      name: req.body.name
+      name: req.body.name,
     });
 
-    if(holding) {
+    if (holding) {
       let totalQty = holding.qty + Number(req.body.qty);
-      let totalCost = (holding.avg * holding.qty) + (Number(req.body.price) * Number(req.body.qty));
-      
+      let totalCost =
+        holding.avg * holding.qty +
+        Number(req.body.price) * Number(req.body.qty);
+
       holding.qty = totalQty;
-      holding.avg = totalCost/totalQty;
+      holding.avg = totalCost / totalQty;
       await holding.save();
     } else {
       let newHolding = new HoldingsModel({
@@ -240,17 +244,17 @@ app.post('/newOrder', userVerification, async(req,res)=> {
     }
   }
 
-  if(req.body.mode === "SELL") {
+  if (req.body.mode === "SELL") {
     let holding = await HoldingsModel.findOne({
-      name: req.body.name
+      name: req.body.name,
     });
 
-    if(!holding || holding.qty < req.body.qty) {
+    if (!holding || holding.qty < req.body.qty) {
       return res.status(400).send("Insufficient quantity");
     }
     holding.qty -= Number(req.body.qty);
-    if(holding.qty === 0){
-      await HoldingsModel.deleteOne({_id: holding._id});
+    if (holding.qty === 0) {
+      await HoldingsModel.deleteOne({ _id: holding._id });
     } else {
       await holding.save();
     }

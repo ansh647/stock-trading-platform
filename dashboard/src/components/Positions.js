@@ -8,7 +8,7 @@ const Positions = () => {
    const [allPositions, setAllPositions] = useState([]);
 
   useEffect(()=> {
-    axios.get("http://https://stock-trading-platform-qa7b.onrender.com/allPositions", {
+    axios.get("https://stock-trading-platform-qa7b.onrender.com/allPositions", {
       withCredentials: true
     }).then((res)=> {
       console.log(res.data);

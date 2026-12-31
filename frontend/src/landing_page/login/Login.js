@@ -23,7 +23,7 @@ function Login() {
       const data = await response.json();
 
       if (response.ok && data.success) {
-        window.location.href = "http://localhost:3001";
+        window.location.href = "https://stock-trading-dashboard-6by5.onrender.com";
       } else {
         alert(data.message);
       }

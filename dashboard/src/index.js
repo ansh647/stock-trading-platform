@@ -11,7 +11,7 @@ function App() {
   useEffect(() => {
     const checkUser = async () => {
       try {
-        const response = await fetch("http://https://stock-trading-platform-qa7b.onrender.com/user", {
+        const response = await fetch("https://stock-trading-platform-qa7b.onrender.com/user", {
           method: "GET",
           credentials: "include"
         });
@@ -21,11 +21,11 @@ function App() {
         if (response.ok && data.success) {
           setIsAuthenticated(true);
         } else {
-          window.location.href = "http://localhost:3000/login";
+          window.location.href = "https://stock-trading-frontend-gt68.onrender.com/login";
         }
       } catch (error) {
         console.log("Authentication error:", error);
-        window.location.href = "http://localhost:3000/login";
+        window.location.href = "https://stock-trading-frontend-gt68.onrender.com/login";
       } finally {
         setLoading(false);
       }

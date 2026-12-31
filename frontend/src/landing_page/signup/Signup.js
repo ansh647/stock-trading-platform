@@ -37,7 +37,7 @@ function Signup() {
 
       if (response.ok) {
         alert("Account created successfully!");
-        window.location.href = "http://localhost:3001";
+        window.location.href = "https://stock-trading-dashboard-6by5.onrender.com";
       } else {
         alert(data.message);
       }
